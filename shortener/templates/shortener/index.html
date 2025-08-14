@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Django URL Shortener</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #0a192f, #0f2744);
+            color: white;
+        }
+        header {
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 0;
+        }
+        header h1 .highlight {
+            color: #8ec9ff;
+        }
+        header p {
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: #ccc;
+        }
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        form {
+            background: white;
+            color: black;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 350px;
+            max-width: 95%;
+        }
+        form input, form button {
+            font-size: 1.1em;
+            margin: 10px 0;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        form button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        form button:hover {
+            background: #45A049;
+        }
+        .short-url {
+            margin-top: 20px;
+            font-size: 1.1em;
+            text-align: center;
+            padding: 15px;
+            background: #eef7ee;
+            border: 1px solid #cce5cc;
+            border-radius: 8px;
+        }
+        footer {
+            background: #111;
+            color: #eee;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.9em;
+            margin-top: auto;
+        }
+        footer a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Transform Your <span class="highlight">Links</span><br>in a Click</h1>
+    <p>Effortlessly shorten, secure, and optimize your links with cutting-edge tools.</p>
+</header>
+
+<main>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Shorten URL</button>
+    </form>
+
+    {% if short_url %}
+    <div class="short-url">
+        Shortened URL: <br>
+        <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+        <br>
+        <button onclick="navigator.clipboard.writeText('{{ short_url }}'); alert('Copied to clipboard!')">📋 Copy</button>
+    </div>
+    {% endif %}
+</main>
+
+
+<footer>
+    &copy; {{ now|date:"Y" }} Django URL Shortener. Built with ❤️ by Arjun.
+</footer>
+
+</body>
+</html>

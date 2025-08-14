@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stored URLs</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f0f0f0; 
+            padding: 30px; 
+        }
+        h1 { 
+            color: #333; 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: white; 
+        }
+        th, td { 
+            padding: 12px; 
+            border-bottom: 1px solid #ddd; 
+            text-align: left; 
+        }
+        th { 
+            background: #4CAF50; 
+            color: white; 
+        }
+        a { 
+            color: #0066cc; 
+            text-decoration: none; 
+        }
+        a:hover { 
+            text-decoration: underline; 
+        }
+        .no-data {
+            margin-top: 20px;
+            font-style: italic;
+            color: #666;
+        }
+        .btn {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<h1>All Stored URLs</h1>
+
+{% if request.GET.show %}
+    {% if urls %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Short Code</th>
+                    <th>Original URL</th>
+                    <th>Shortened URL</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for url in urls %}
+                <tr>
+                    <td>{{ url.short_code }}</td>
+                    <td><a href="{{ url.original_url }}" target="_blank">{{ url.original_url }}</a></td>
+                    <td><a href="http://{{ request.get_host }}/{{ url.short_code }}" target="_blank">
+                        http://{{ request.get_host }}/{{ url.short_code }}</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="no-data">No URLs stored yet.</p>
+    {% endif %}
+{% else %}
+    <p class="no-data">No URLs stored yet (reload hides list).</p>
+{% endif %}
+
+<br>
+<a href="{% url 'home' %}" class="btn">⬅ Back to Home</a>
+
+</body>
+</html>
